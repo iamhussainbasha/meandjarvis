@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f0f0f0;
+        }
+
+        .calculator {
+            background-color: white;
+            max-width: 320px;
+            margin: 80px auto;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        input {
+            width: 85%;
+            padding: 10px;
+            margin: 8px;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 4px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <h1>Simple Calculator</h1>
+
+        <input type="number" id="num1" aria-label="First number" placeholder="Enter first number">
+        <input type="number" id="num2" aria-label="Second number" placeholder="Enter second number">
+
+        <br>
+        <button onclick="showResult('+')">+</button>
+        <button onclick="showResult('-')">-</button>
+        <button onclick="showResult('*')">*</button>
+        <button onclick="showResult('/')">/</button>
+
+        <p id="result" aria-live="polite">Result:</p>
+    </div>
+
+    <script>
+        function calculate(a,b,operator) {
+            if (operator === "+") return a + b;
+            else if (operator === "-") return a - b;
+            else if (operator === "*") return a * b;
+            else if (operator === "/") {
+                if (b === 0) return "Cannot divide by zero";
+                return a / b;
+            }
+        }
+
+        function showResult(operator) {
+            let first = document.getElementById("num1").value;
+            let second = document.getElementById("num2").value;
+
+            if (first === "" || second === "") {
+                document.getElementById("result").innerText = "Enter both numbers";
+                return;
+            }
+
+            // Convert the input values to numbers
+            let a = Number(first);
+            let b = Number(second);
+            let answer = calculate(a, b, operator);
+
+            document.getElementById("result").innerText = "Result: " + answer;
+        }
+    </script>
+</body>
+</html>
