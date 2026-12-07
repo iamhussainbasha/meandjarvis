@@ -1,4 +1,4 @@
-# Program 01 - Simple Calculator
+# Simple Calculator
 
 A basic calculator project for practicing HTML, CSS and JavaScript.
 
